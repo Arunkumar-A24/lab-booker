@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyber-Range Lab Booking Portal - Enterprise Light Theme */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 30% 95%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 50%;
+
+    --radius: 0.5rem;
+
+    /* Lab zone colors */
+    --lab-green: 142 71% 45%;
+    --lab-green-bg: 142 76% 95%;
+    --lab-yellow: 45 93% 47%;
+    --lab-yellow-bg: 45 93% 95%;
+    --lab-red: 0 84% 60%;
+    --lab-red-bg: 0 84% 97%;
+
+    /* Success and notification colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 47%;
+    --warning-foreground: 222 47% 11%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 240 6% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 5% 96%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Typography */
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .notification-banner {
+    @apply px-4 py-3 rounded-lg flex items-center gap-3 text-sm font-medium;
+  }
+
+  .notification-success {
+    @apply bg-[hsl(var(--lab-green-bg))] text-[hsl(142,71%,30%)] border border-[hsl(var(--lab-green)/0.3)];
+  }
+
+  .notification-error {
+    @apply bg-[hsl(var(--lab-red-bg))] text-[hsl(0,84%,40%)] border border-[hsl(var(--lab-red)/0.3)];
+  }
+
+  .lab-card {
+    @apply p-4 rounded-lg border-2 cursor-pointer transition-all duration-200;
+  }
+
+  .lab-card-green {
+    @apply border-[hsl(var(--lab-green)/0.3)] hover:border-[hsl(var(--lab-green))] hover:bg-[hsl(var(--lab-green-bg))];
+  }
+
+  .lab-card-green.selected {
+    @apply border-[hsl(var(--lab-green))] bg-[hsl(var(--lab-green-bg))];
+  }
+
+  .lab-card-yellow {
+    @apply border-[hsl(var(--lab-yellow)/0.3)] hover:border-[hsl(var(--lab-yellow))] hover:bg-[hsl(var(--lab-yellow-bg))];
+  }
+
+  .lab-card-yellow.selected {
+    @apply border-[hsl(var(--lab-yellow))] bg-[hsl(var(--lab-yellow-bg))];
+  }
+
+  .lab-card-red {
+    @apply border-[hsl(var(--lab-red)/0.3)] hover:border-[hsl(var(--lab-red))] hover:bg-[hsl(var(--lab-red-bg))];
+  }
+
+  .lab-card-red.selected {
+    @apply border-[hsl(var(--lab-red))] bg-[hsl(var(--lab-red-bg))];
+  }
+
+  .timeline-slot {
+    @apply absolute top-0 bottom-0 rounded text-xs font-medium flex items-center justify-center px-1 truncate;
+  }
+
+  .timeline-slot-green {
+    @apply bg-[hsl(var(--lab-green)/0.8)] text-[hsl(0,0%,100%)];
+  }
+
+  .timeline-slot-yellow {
+    @apply bg-[hsl(var(--lab-yellow)/0.8)] text-[hsl(222,47%,11%)];
+  }
+
+  .timeline-slot-red {
+    @apply bg-[hsl(var(--lab-red)/0.8)] text-[hsl(0,0%,100%)];
+  }
+}
